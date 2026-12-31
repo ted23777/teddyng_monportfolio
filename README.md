@@ -18,7 +18,6 @@ teddyng_monportfolio/
 │   ├── img/              portrait, fond d'accueil
 │   └── video/            démos éventuelles (MP4)
 ├── cv/                   CV au format PDF
-└── .nojekyll             site servi tel quel, sans traitement Jekyll
 ```
 
 ## Contact
