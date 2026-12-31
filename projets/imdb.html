@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analyse statistique des films et séries IMDb | Teddy NGOUANA</title>
+<meta name="description" content="Analyse en R de 4 663 films et séries IMDb pour une plateforme de streaming : nettoyage documenté, tests statistiques, tailles d'effet et recommandations.">
+<meta property="og:title" content="Analyse statistique des films et séries IMDb">
+<meta property="og:description" content="Analyse en R de 4 663 films et séries IMDb pour une plateforme de streaming : nettoyage documenté, tests statistiques, tailles d'effet et recommandations.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230F3A52'/><text x='16' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23FFFFFF' text-anchor='middle'>T</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Teddy NGOUANA</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="../index.html#apropos">À propos</a></li>
+      <li><a href="../index.html#experience">Expérience</a></li>
+      <li><a href="../index.html#formations">Formations</a></li>
+      <li><a href="../index.html#competences">Compétences</a></li>
+      <li><a href="../index.html#soft-skills">Soft skills</a></li>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="wrap proj-hero">
+    <a class="back" href="../index.html#projets">Retour aux projets</a>
+    <p class="question">Quels contenus privilégier pour que les abonnés d'une plateforme de streaming soient satisfaits&nbsp;?</p>
+    <h1>Analyse statistique des films et séries IMDb</h1>
+    <dl class="spec">
+      <div><dt>Données</dt><dd>4 663 titres exploitables sur 6 178, de 1922 à 2023</dd></div>
+      <div><dt>Outils</dt><dd>R, tidyverse, ggplot2</dd></div>
+      <div><dt>Méthode</dt><dd>Tests statistiques, tailles d'effet</dd></div>
+      <div><dt>Type</dt><dd>Projet personnel</dd></div>
+    </dl>
+  </div>
+
+  <article class="wrap proj-body">
+    <figure class="narrow">
+      <img src="https://raw.githubusercontent.com/ted23777/IMDb-analyse-BDD-de-films-R/main/data/output/docs/figures/05_q1_films_vs_series.png" alt="Diagramme en boîtes comparant les notes IMDb des films et des séries" loading="lazy">
+      <figcaption>Le résultat le plus solide du projet : les séries sont nettement mieux notées que les films.</figcaption>
+    </figure>
+
+    <h2>Contexte</h2>
+    <p>Le projet part d'un commanditaire fictif : l'équipe acquisition d'une plateforme de streaming, qui cherche quels contenus privilégier pour satisfaire ses abonnés. La note IMDb sert d'indicateur de satisfaction, et la question est découpée en cinq : films ou séries, genres, lien entre popularité et note, évolution par décennie, durée idéale.</p>
+    <p>Les questions, les indicateurs (note médiane, part de titres notés 8 ou plus, volume) et les seuils ont été fixés avant l'analyse, pour ne pas les ajuster en fonction des résultats. À l'origine, c'était un exercice de formation en un seul script : je l'ai repris de zéro pour en faire un pipeline en six étapes, relançable d'une seule commande.</p>
+
+    <h2>Données et nettoyage</h2>
+    <ul>
+      <li>Fichier de départ : 6 178 lignes et 14 colonnes, titres sortis de 1922 à 2023</li>
+      <li>1 150 doublons exacts supprimés</li>
+      <li>Votes écrits avec des virgules (« 107,163 ») : sans correctif, 96 % des votes devenaient des valeurs manquantes à la conversion</li>
+      <li>Valeurs manquantes cachées sous forme de texte (« No Rate », « - ») : invisibles au premier contrôle, révélées par une conversion contrôlée</li>
+      <li>Seuil de 1 000 votes minimum, car une note donnée par une poignée de votants n'est pas fiable</li>
+      <li>Résultat : 4 663 titres exploitables (3 328 films et 1 335 séries), soit 75 % du fichier de départ</li>
+    </ul>
+
+    <h2>Résultats</h2>
+    <ul class="results">
+      <li><strong>7,7 / 6,8</strong><span>Note médiane des séries contre celle des films ; 38,5 % de séries excellentes contre 9,3 % des films</span></li>
+      <li><strong>6,2</strong><span>Note médiane des films d'horreur, derniers du classement : 1,1 % seulement sont excellents</span></li>
+      <li><strong>ρ = 0,51</strong><span>Corrélation entre le nombre de votes et la note des films : un lien moyen</span></li>
+      <li><strong>40,8 %</strong><span>Films de plus de 2h30 notés 8 ou plus, contre 4,9 % sous 1h30</span></li>
+    </ul>
+    <p>L'écart entre films et séries n'est pas seulement significatif, il est grand (d de Cohen de 0,955 en valeur absolue). Avec plusieurs milliers de titres, presque tout ressort significatif : c'est la taille d'effet qui dit si une différence compte vraiment.</p>
+    <figure>
+      <img src="https://raw.githubusercontent.com/ted23777/IMDb-analyse-BDD-de-films-R/main/data/output/docs/figures/05_q2_genres.png" alt="Note médiane par genre, pour les films et pour les séries" loading="lazy">
+      <figcaption>Note médiane par genre : guerre, biographie, histoire et animation en tête, horreur en dernier.</figcaption>
+    </figure>
+
+    <h2>Ce que les chiffres ne disent pas</h2>
+    <ul>
+      <li><strong>Les films anciens sont mieux notés, mais c'est un biais du survivant</strong> : pour les années 1940, la base ne garde que les classiques (13 films), alors que les années 2010 contiennent de tout (1 203 films).</li>
+      <li><strong>Les films longs sont mieux notés, sans doute à cause du genre</strong> : les films longs sont souvent des drames, des biopics ou des films de guerre, les genres les mieux notés.</li>
+      <li><strong>Une note IMDb mesure l'avis de ceux qui ont voté</strong>, pas une qualité objective : pour les séries, on note surtout ce qu'on a regardé jusqu'au bout.</li>
+    </ul>
+
+    <h2>Recommandations à l'équipe acquisition</h2>
+    <ul>
+      <li>Privilégier les séries (confiance forte)</li>
+      <li>Côté films, miser sur le drame, la biographie, l'histoire et l'animation (confiance forte)</li>
+      <li>Ne pas compter sur l'horreur pour la satisfaction (confiance forte, même si le genre peut avoir d'autres intérêts)</li>
+      <li>Utiliser le nombre de votes comme indice de qualité (confiance moyenne)</li>
+      <li>Préférer les films longs (confiance faible : probablement un effet du genre)</li>
+    </ul>
+
+    <h2>Ce que ce projet montre</h2>
+    <p>Partir d'une question métier plutôt que d'un test statistique, documenter chaque choix de nettoyage, et dire avec quel degré de confiance on recommande quelque chose : c'est ce qui sépare un exercice d'une analyse utilisable par une équipe.</p>
+
+    <div class="callout">
+      <p>Scripts R, tables de résultats, les cinq figures et le journal des choix : <a href="https://github.com/ted23777/IMDb-analyse-BDD-de-films-R">Voir le dépôt GitHub</a></p>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">© 2026 Teddy NGOUANA · <a href="../index.html">Retour à l'accueil</a></div></footer>
+<script src="../assets/js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Sources de travail : ne pas publier
+*.pbix
+*.mkv
+*.mov
+brouillons/
+
+# Notes personnelles : gardées sur l'ordinateur, pas publiées
+MAINTENANCE.md
+instructions.md

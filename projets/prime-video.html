@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Audit d'un rapport d'audience Prime Video | Teddy NGOUANA</title>
+<meta name="description" content="Reprise d'un rapport Power BI descriptif : audit des 9 668 lignes de la source, correction des indicateurs faux, puis croisement avec 32 millions de notes de spectateurs.">
+<meta property="og:title" content="Audit d'un rapport d'audience Prime Video">
+<meta property="og:description" content="Reprise d'un rapport Power BI descriptif : audit des 9 668 lignes de la source, correction des indicateurs faux, puis croisement avec 32 millions de notes de spectateurs.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230F3A52'/><text x='16' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23FFFFFF' text-anchor='middle'>T</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Teddy NGOUANA</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="../index.html#apropos">À propos</a></li>
+      <li><a href="../index.html#experience">Expérience</a></li>
+      <li><a href="../index.html#formations">Formations</a></li>
+      <li><a href="../index.html#competences">Compétences</a></li>
+      <li><a href="../index.html#soft-skills">Soft skills</a></li>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="wrap proj-hero">
+    <a class="back" href="../index.html#projets">Retour aux projets</a>
+    <p class="question">Ce rapport dit-il ce qu'il prétend dire&nbsp;?</p>
+    <h1>Audit d'un rapport d'audience Prime Video</h1>
+    <dl class="spec">
+      <div><dt>Données</dt><dd>9 668 titres + 32 M de notes MovieLens</dd></div>
+      <div><dt>Outils</dt><dd>Power BI, Python, DuckDB</dd></div>
+      <div><dt>Méthode</dt><dd>Audit, normalisation, modèle en étoile</dd></div>
+      <div><dt>Statut</dt><dd>En cours</dd></div>
+    </dl>
+  </div>
+
+  <article class="wrap proj-body">
+    <figure>
+      <img src="https://raw.githubusercontent.com/ted23777/powerbi-prime-video-analyse-audience/main/visu_dash_power_bi_users_prime_old.gif" alt="Version initiale du tableau de bord Prime Video, avant audit" loading="lazy">
+      <figcaption>La version initiale du rapport, conservée volontairement : visuellement aboutie, analytiquement fausse.</figcaption>
+    </figure>
+
+    <h2>Le point de départ</h2>
+    <p>Une première version de ce projet produisait un tableau de bord sur le catalogue Prime Video : nombre de titres, genres, certifications, pays, années. Ce dépôt reprend la même source et pose deux questions que la version initiale ne posait pas : les chiffres affichés sont-ils justes, et compter un catalogue, est-ce analyser des préférences&nbsp;? La réponse est non aux deux.</p>
+
+    <h2>L'audit</h2>
+    <ul class="results">
+      <li><strong>519 → 31</strong><span>Genres affichés contre genres réels : une colonne concaténait plusieurs genres par ligne</span></li>
+      <li><strong>25 → ~12</strong><span>Certifications après normalisation des libellés en double</span></li>
+      <li><strong>7 %</strong><span>Lignes renseignées sous la carte par pays, le visuel le plus imposant du rapport</span></li>
+      <li><strong>219</strong><span>Valeurs textuelles dans la colonne durée, mêlant minutes et saisons</span></li>
+    </ul>
+
+    <p>L'audit produit un référentiel de genres atomisé (31 genres, table de liaison plusieurs-à-plusieurs), un référentiel de certifications normalisé, et une durée séparée en deux mesures. Les visuels bâtis sur des colonnes trop incomplètes sont retirés ou annotés, jamais affichés tels quels.</p>
+
+    <h2>De l'inventaire à la préférence</h2>
+    <p>Le rapport initial s'intitulait « préférences des utilisateurs », mais aucun visuel ne mesurait une préférence : la source ne contient aucune donnée d'usage. La correction passe par une seconde source, les notes MovieLens, croisées avec le catalogue pour répondre à une vraie question : Prime Video propose-t-il les films que les spectateurs apprécient&nbsp;?</p>
+    <ul>
+      <li><strong>Indice d'adéquation</strong> par genre : part du catalogue moins part des notes, pour repérer les genres sur-produits et sous-investis</li>
+      <li><strong>Note bayésienne</strong>, pour qu'un film noté 5/5 par trois personnes ne domine pas le classement</li>
+      <li><strong>Taux de couverture</strong> des films les mieux notés effectivement disponibles</li>
+      <li><strong>Indice de diversité de Shannon</strong>, pour mesurer l'éclectisme des goûts</li>
+    </ul>
+
+    <h2>Ce que ce projet montre</h2>
+    <p>Reprendre un rapport existant, prouver ce qui cloche avec des chiffres, et le reconstruire sur un modèle en étoile : c'est une bonne partie du quotidien d'un consultant BI en début de mission.</p>
+
+    <div class="callout">
+      <p>Audit détaillé, tables de correspondance et avancement du projet : <a href="https://github.com/ted23777/powerbi-prime-video-analyse-audience">Voir le dépôt GitHub</a></p>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">© 2026 Teddy NGOUANA · <a href="../index.html">Retour à l'accueil</a></div></footer>
+<script src="../assets/js/menu.js"></script>
+</body>
+</html>

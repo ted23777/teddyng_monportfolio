@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AdventureWorks, analyse des ventes en SQL | Teddy NGOUANA</title>
+<meta name="description" content="Analyse T-SQL de 31 465 commandes d'un distributeur de cycles : concentration du chiffre d'affaires, rentabilité réelle des produits et segmentation RFM des clients.">
+<meta property="og:title" content="AdventureWorks, analyse des ventes en SQL">
+<meta property="og:description" content="Analyse T-SQL de 31 465 commandes d'un distributeur de cycles : concentration du chiffre d'affaires, rentabilité réelle des produits et segmentation RFM des clients.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230F3A52'/><text x='16' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23FFFFFF' text-anchor='middle'>T</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Teddy NGOUANA</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="../index.html#apropos">À propos</a></li>
+      <li><a href="../index.html#experience">Expérience</a></li>
+      <li><a href="../index.html#formations">Formations</a></li>
+      <li><a href="../index.html#competences">Compétences</a></li>
+      <li><a href="../index.html#soft-skills">Soft skills</a></li>
+      <li><a href="../index.html#projets">Projets</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="wrap proj-hero">
+    <a class="back" href="../index.html#projets">Retour aux projets</a>
+    <p class="question">Sur quoi repose réellement le chiffre d'affaires d'un distributeur de cycles&nbsp;?</p>
+    <h1>AdventureWorks, analyse des ventes en SQL</h1>
+    <dl class="spec">
+      <div><dt>Données</dt><dd>31 465 commandes, mai 2011 à juin 2014</dd></div>
+      <div><dt>Outils</dt><dd>SQL Server, T-SQL</dd></div>
+      <div><dt>Méthode</dt><dd>Agrégations, classements, segmentation RFM</dd></div>
+      <div><dt>Type</dt><dd>Projet personnel</dd></div>
+    </dl>
+  </div>
+
+  <article class="wrap proj-body">
+    <figure>
+      <img src="https://raw.githubusercontent.com/ted23777/adventureworks-sql-analyse-ventes/main/docs/visu_results_sql_adventureworks_analyse.gif" alt="Défilement des résultats des requêtes SQL de l'analyse AdventureWorks" loading="lazy">
+      <figcaption>Résultats des requêtes T-SQL.</figcaption>
+    </figure>
+
+    <h2>Contexte</h2>
+    <p>AdventureWorks Cycles vend des vélos et des accessoires sur trois continents, par deux canaux : un réseau de revendeurs et un site en ligne. La question posée n'est pas « combien avons-nous vendu », mais où se concentre la valeur et ce qui la met en risque. Un chiffre d'affaires porté par quelques comptes ne se pilote pas comme un chiffre d'affaires réparti.</p>
+
+    <h2>Démarche</h2>
+    <ul>
+      <li>Vérifier le périmètre et l'exploitabilité des données</li>
+      <li>Distinguer la dynamique réelle du chiffre d'affaires d'un effet de période</li>
+      <li>Séparer ce qui relève du volume et ce qui relève de la marge</li>
+      <li>Mesurer la dépendance à un noyau de clients, par segmentation RFM</li>
+      <li>Comparer les modèles de vente d'un territoire à l'autre</li>
+    </ul>
+
+    <h2>Résultats</h2>
+    <ul class="results">
+      <li><strong>12 % → 74 %</strong><span>Les commandes revendeurs (12 % du volume) portent 74 % du chiffre d'affaires</span></li>
+      <li><strong>64 / 504</strong><span>Références qui font 80 % du chiffre d'affaires ; 47 % du catalogue ne se vend pas</span></li>
+      <li><strong>56 produits</strong><span>À marge brute négative : 22,7 % du chiffre d'affaires, 1,33 M$ de perte cumulée</span></li>
+      <li><strong>19 % → 73 %</strong><span>Part des clients (segment premium) qui porte l'essentiel du chiffre d'affaires</span></li>
+    </ul>
+
+    <p>Le constat le plus utile n'apparaît qu'en croisant deux classements : le Road-250 Black, 44 est le 7ᵉ produit en chiffre d'affaires (2,52 M$) mais le 255ᵉ sur 266 en marge brute. Le vendre davantage dégrade le résultat.</p>
+    <p>Côté clients, le point d'attention n'est pas le segment premium mais le suivant : 5 311 clients « à réactiver », d'une valeur moyenne de 5 889 $, sans commande depuis 317 jours. C'est un quart du chiffre d'affaires sur une trajectoire de sortie, et la cible où une action de reconquête rapporte le plus.</p>
+
+    <h2>Limites</h2>
+    <p>AdventureWorks est un jeu de données de démonstration de Microsoft : l'analyse vaut pour la démarche, pas comme étude de marché. Le taux de marge dépend de la méthode de calcul du coût, détaillée dans le dépôt.</p>
+
+    <div class="callout">
+      <p>Requêtes T-SQL commentées, tableaux de résultats complets et limites détaillées : <a href="https://github.com/ted23777/adventureworks-sql-analyse-ventes">Voir le dépôt GitHub</a></p>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">© 2026 Teddy NGOUANA · <a href="../index.html">Retour à l'accueil</a></div></footer>
+<script src="../assets/js/menu.js"></script>
+</body>
+</html>
